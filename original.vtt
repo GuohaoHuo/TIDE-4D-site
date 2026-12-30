@@ -1,0 +1,161 @@
+WEBVTT
+
+00:01.220 --> 00:06.380
+Can four frames of video tell us
+whether two objects will collide?
+
+00:07.970 --> 00:10.980
+Watch the orange ball
+approach the blue one.
+
+00:11.590 --> 00:14.690
+In a moment, their paths will cross.
+
+00:15.240 --> 00:18.270
+But how much can we tell
+from a single camera?
+
+00:21.470 --> 00:25.520
+TIDE-4D starts with a simple idea.
+Look further back.
+
+00:25.980 --> 00:29.340
+A movement that barely registers
+between two frames
+
+00:29.450 --> 00:31.890
+becomes clearer over three intervals.
+
+00:32.260 --> 00:35.040
+So we test the same 49 velocities
+
+00:35.100 --> 00:39.340
+at three different time lags,
+and keep every matching cost.
+
+00:40.350 --> 00:43.020
+On simulated spheres,
+displacement error falls
+
+00:43.030 --> 00:45.940
+7.5% against a repeated frame.
+
+00:46.390 --> 00:48.340
+Now consider a bounce.
+
+00:48.660 --> 00:52.550
+A ball that turns early travels
+further in its new direction.
+
+00:53.040 --> 00:55.470
+We predict a change in velocity
+
+00:55.610 --> 00:59.390
+and integrate it over the time
+left in the frame.
+
+01:00.380 --> 01:02.740
+Including these jumps reduces error
+
+01:02.760 --> 01:05.640
+on event pixels by 8.4%.
+
+01:06.040 --> 01:07.520
+Timing is harder.
+
+01:07.590 --> 01:11.960
+On isolated impacts, a simple midpoint
+estimate beats the learned timing.
+
+01:12.490 --> 01:14.290
+We test appearance separately.
+
+01:14.360 --> 01:17.090
+A second path predicts
+the next four images
+
+01:17.140 --> 01:19.450
+without using the integrated jumps.
+
+01:20.410 --> 01:21.970
+Watch the moving edges.
+
+01:22.050 --> 01:25.570
+Brighter regions on the error maps
+reveal larger mistakes.
+
+01:25.960 --> 01:29.980
+We compare one checkpoint
+against 54 local configurations
+
+01:30.040 --> 01:32.250
+across 15 video settings.
+
+01:32.790 --> 01:35.450
+On the CLEVRER benchmark,
+image quality improves
+
+01:35.480 --> 01:39.380
+by just over two decibels against
+the strongest of those controls.
+
+01:40.490 --> 01:44.420
+Now, back to those two balls.
+Here's the catch.
+
+01:44.960 --> 01:48.180
+Move the blue ball slightly further
+from the camera,
+
+01:48.270 --> 01:50.870
+and a collision becomes a near miss.
+
+01:51.140 --> 01:53.630
+Yet sampling each pixel at its centre
+
+01:53.660 --> 01:55.740
+gives exactly the same four images.
+
+01:56.010 --> 01:59.520
+We verified 143 such pairs.
+
+02:00.420 --> 02:03.360
+With finer sampling,
+the outline reveals more.
+
+02:03.610 --> 02:05.220
+But what makes it stretch?
+
+02:05.660 --> 02:09.930
+It could be the object's shape,
+or the camera's perspective.
+
+02:10.480 --> 02:12.840
+In a separate geometry experiment,
+
+02:13.050 --> 02:15.830
+we follow the outline
+as the object moves.
+
+02:16.060 --> 02:19.570
+We can then estimate shape
+and focal length together.
+
+02:20.360 --> 02:23.570
+Across 768 simulated histories,
+
+02:23.670 --> 02:27.130
+this reduces relative displacement
+error by nearly a quarter,
+
+02:27.240 --> 02:29.550
+compared with keeping
+the focal length fixed.
+
+02:30.270 --> 02:34.740
+TIDE-4D connects motion across frames
+with changes in velocity,
+
+02:34.880 --> 02:39.000
+and shows where a single camera
+still leaves room for two futures.

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How much can four video frames reveal about a collision? Explore TIDE-4D's motion forecasts, event dynamics and comparisons across 15 video settings.">
+<meta name="theme-color" content="#071323">
+<title>TIDE-4D | Physics-Aware 4D Scene Forecasting</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="explorer.css">
+<script defer src="trajectories.js"></script><script defer src="results.js"></script>
+<script defer src="app.js"></script><script defer src="explorer.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#comparisons">Skip to comparisons</a>
+<header>
+<div class="wrap">
+<nav aria-label="Project">
+<div class="schools"><img src="./pku-official.png" alt="Peking University"><i></i><img src="./hkust-gz-official.png" alt="The Hong Kong University of Science and Technology (Guangzhou)"></div>
+<div class="links"><a href="#film">Film</a><a href="#comparisons">Comparisons</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a></div>
+<a class="paper" href="./paper.pdf" target="_blank" rel="noopener">Paper <span>↗</span></a>
+</nav>
+<div class="hero">
+<div class="intro">
+<img class="mark" src="./tide.png" alt="TIDE-4D">
+<h1><span class="sr">TIDE-4D: </span>Physics-Aware 4D Scene Forecasting via <span class="keep">Multi-Lag</span> Motion Matching and <span class="keep">Event-Driven</span> Dynamics</h1>
+<div class="people"><strong>Guohao Huo<sup>1,2,*</sup></strong><strong>Hao Tang<sup>1,†</sup></strong></div>
+<div class="aff"><span><sup>1</sup> Peking University</span> <span><sup>2</sup> The Hong Kong University of Science and Technology (Guangzhou)</span><span><sup>*</sup> Sole first author</span><span><sup>†</sup> Corresponding author</span></div>
+<div class="actions"><a class="watch" href="#film"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg> Watch film <small>2:40</small></a><a href="#comparisons">Compare predictions <span>↓</span></a></div>
+</div>
+<div class="scene">
+<canvas id="space" width="1344" height="940" aria-label="Oblique replay of two simulated spheres. The orange sphere approaches the blue sphere."></canvas>
+<div class="plot-controls"><div class="toggle"><button data-orbit="hit" aria-pressed="true">Contact</button><button data-orbit="miss" aria-pressed="false">Near miss</button></div><button id="run" aria-label="Pause simulation"><svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg></button></div>
+<p id="outcome">A 3D replay of two possible futures from identical sampled frames.</p>
+</div>
+</div>
+<div class="resources"><span>Research materials</span>
+<a href="https://github.com/GuohaoHuo/TIDE-4D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Code ↗</a>
+<a href="https://huggingface.co/GuohaoHUO/TIDE-4D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 1 22 6.5V17L12 23 2 17V6.5ZM2 6.5 12 12l10-5.5M12 12v11"/></svg>Model ↗</a>
+<a href="https://huggingface.co/datasets/GuohaoHUO/TIDE-4D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 5 18 5 18 0V5m-18 7c0 5 18 5 18 0"/></svg>Dataset ↗</a>
+<small>Private repositories</small></div>
+</div>
+</header>
+<main>
+<section id="film" class="wrap block">
+<div class="label">01 &nbsp; / &nbsp; Research film</div>
+<div class="lead"><h2>Four frames before impact</h2><p>Follow a collision from the camera’s first observations to the moment a change in velocity alters the forecast.</p></div>
+<div class="cinema">
+<div class="screen"><video id="player" controls playsinline preload="metadata" poster="./poster.png" src="./film.mp4" aria-label="TIDE-4D research film"><track kind="captions" srclang="en" label="English" src="./film.vtt"></video></div>
+<aside><h3 id="cut">Research film</h3><p id="language">English narration · 2:40</p><div id="chapters"></div><a id="movieLink" href="./film.mp4" download>Download video ↓</a></aside>
+</div>
+<div class="editions" aria-label="Video library"><button aria-pressed="true">Research film</button><button aria-pressed="false">Close-ups</button><button aria-pressed="false">All comparisons</button><button aria-pressed="false">Original cut</button></div>
+</section>
+<section id="comparisons"><div class="wrap block">
+<div class="label">02 &nbsp; / &nbsp; Forecast explorer</div>
+<div class="lead"><h2>Compare the same instant</h2><p>Choose from 24 validation clips and ten baselines. Step through the next four frames, magnify a moving edge or switch to the error maps.</p></div>
+<div id="explorer"></div>
+<p class="note">These are archived validation examples. Brighter error pixels indicate larger deviations from the target. Scores refer to the entire frame, including when zoomed. <a href="./Validation-frame-PSNR.csv" download>Download frame scores ↓</a></p>
+</div></section>
+<section id="method" class="wrap block">
+<div class="label">03 &nbsp; / &nbsp; Architecture</div>
+<div class="lead"><h2>From pixels to 3D motion</h2><p>TIDE stands for Temporal Integration of Dynamics and Events. Given four 80 × 80 RGB frames, the model predicts four future steps. It estimates depth and 3D motion while predicting RGB independently of the velocity jumps.</p></div>
+<div class="tabs"><button aria-pressed="true">Architecture</button><button aria-pressed="false">Predicted fields</button><a id="expand" target="_blank" rel="noopener" href="./architecture.png">Full size ↗</a></div>
+<figure id="fig"><img src="./architecture.png" alt="Multi-lag matching and event-driven integration in the TIDE-4D architecture" width="2100" height="914" loading="lazy"></figure>
+<div class="ideas"><article><div class="label">A &nbsp; / &nbsp; Multi-lag motion matching</div><h3>Look further back</h3><p>Two velocities can explain the same small change between adjacent frames. We compare 49 candidates across three time lags, then pool evidence over pixels assigned to the same object.</p><b>7.5% <small>lower displacement error</small></b><p class="note">MOVi-Sphere development scenes, compared with repeated frames. The gain over one lag is 2.2%.</p></article>
+<article><div class="label">B &nbsp; / &nbsp; Event-driven dynamics</div><h3>Account for the turn</h3><p>A bounce early in the step changes more of the trajectory. The motion head predicts a velocity jump and integrates its effect over the time remaining in that step.</p><b>8.4% <small>lower event-pixel error</small></b><p class="note">MOVi-Sphere development scenes, compared with disabling jumps. Midpoint timing still beats learned phase on 295 isolated impacts.</p></article></div>
+</section>
+<section id="ambiguity"><div class="wrap block pair"><div><div class="label">04 &nbsp; / &nbsp; Controlled simulation</div><h2>Same pixels,<br>different outcomes</h2><p>Move the blue sphere 0.12 scene units deeper. The four point-sampled RGB frames stay identical, yet the orange sphere passes by. We verified 143 such pairs.</p><p>When contours are resolved, a separate geometric estimator can use their changing shape to estimate focal length. On 768 histories of bodies sharing a fixed shape, it reduced relative 3D error by 0.0401 scene units against the strongest of six controls.</p><a href="./paper.pdf" target="_blank" rel="noopener">Read Appendix Y and Table S30 ↗</a></div>
+<figure><canvas id="duo" width="1140" height="850" aria-label="Equal-time comparison of contact and near miss trajectories with an adjustable time cursor"></canvas><figcaption><label for="scrub">Scene time</label><input id="scrub" type="range" min="0" max="840" value="840"><output for="scrub" id="time">+4.00</output></figcaption></figure></div></section>
+<section id="results" class="wrap block">
+<div class="label">05 &nbsp; / &nbsp; RGB evaluation</div>
+<div class="lead"><h2>One model, 15 settings</h2><p>On CLEVRER, TIDE-4D gains <b>2.09 dB</b> over the strongest local control. Compare the same checkpoint with individual methods or the best of 54 configurations in each setting.</p></div>
+<div class="bench-head"><label for="reference">Compare with <select id="reference"></select></label><span><i></i>TIDE-4D <i></i><span id="refLabel">Best of 54</span></span></div>
+<div id="chart"></div>
+<p class="note">Higher pooled RGB PSNR is better. Bars share a 0–40 dB scale. The paper computes the CLEVRER gain from unrounded errors. Displayed scores are rounded independently. Training and inference budgets differ across local controls, so the table does not establish a public leaderboard ranking. <a href="./PSNR.csv" download>Download table ↓</a></p>
+</section>
+</main>
+<footer id="citation"><div class="wrap block">
+<div class="cite"><div><div class="label">06 &nbsp; / &nbsp; Citation</div><h2>Cite TIDE-4D</h2><p>Guohao Huo and Hao Tang</p></div><div><button id="copy">Copy BibTeX</button><pre id="bib">@misc{huoTIDE4D,
+  author = {Huo, Guohao and Tang, Hao},
+  title = {{TIDE-4D}: Physics-Aware 4D Scene Forecasting via Multi-Lag Motion Matching and Event-Driven Dynamics},
+  note = {Research manuscript}
+}</pre></div></div>
+<div class="end"><img src="./tide.png" alt="TIDE-4D"><a href="#top">Back to top ↑</a></div></div></footer>
+</body>
+</html>
