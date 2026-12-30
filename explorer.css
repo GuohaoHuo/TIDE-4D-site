@@ -1,0 +1,244 @@
+/* Local styles for the comparison explorer. The host sets the section width. */
+#explorer {
+  --ex-ink: #0c1731;
+  --ex-muted: #52617a;
+  --ex-blue: #1855ed;
+  --ex-line: #d9dfe9;
+  --ex-tint: #e9edf6;
+  width: 100%;
+  min-width: 0;
+  color: var(--ex-ink);
+  font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: left;
+  container-type: inline-size;
+}
+#explorer *, #explorer *::before, #explorer *::after { box-sizing: border-box }
+#explorer [hidden] { display:none!important }
+#explorer button, #explorer select, #explorer input {
+  cursor: pointer;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  font: inherit;
+  line-height: 1.25;
+  color: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+#explorer button { display: inline-flex; align-items: center; justify-content: center }
+#explorer button:hover, #explorer select:hover { color: var(--ex-blue) }
+#explorer :focus-visible { outline: 3px solid #89a8ff; outline-offset: 3px }
+#explorer .ex-filters {
+  display: grid;
+  grid-template-columns: minmax(160px,1.5fr) minmax(110px,.85fr) minmax(137px,1fr) auto auto;
+  gap: clamp(14px,2.2vw,29px);
+  gap: clamp(14px,2.2cqw,29px);
+  align-items: end;
+  margin: 0 0 26px;
+}
+#explorer .ex-choice { min-width: 0; margin: 0; display: grid; grid-template-columns:minmax(0,1fr); gap: 4px }
+#explorer .ex-choice > span:first-child, #explorer .ex-inputs span {
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: .015em;
+  color: var(--ex-muted);
+}
+#explorer .ex-select {
+  border-bottom: 1px solid #c6cfde;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+#explorer .ex-select:focus-within, #explorer .ex-select:hover { border-color: var(--ex-blue) }
+#explorer .ex-select svg { position:absolute; right:4px; top:50%; transform:translateY(-50%); pointer-events:none }
+#explorer .ex-select select { width: 100%; height: 39px; font-weight: 600; font-size: 16px; padding-right: 20px }
+#explorer .ex-switch {
+  display: flex;
+  padding: 3px;
+  background: var(--ex-tint);
+  border-radius: 10px;
+}
+#explorer .ex-switch button, #explorer .ex-zoom {
+  min-width: 66px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ex-muted);
+}
+#explorer .ex-switch [aria-pressed="true"] {
+  background: white;
+  color: var(--ex-blue);
+  box-shadow: 0 1px 3px #1132741a;
+}
+#explorer .ex-zoom { height: 40px; gap: 6px; border: 1px solid var(--ex-line); color: var(--ex-ink) }
+#explorer .ex-zoom[aria-pressed="true"] { background: #e7efff; color: var(--ex-blue); border-color: #c5d5ff }
+#explorer .ex-zoom[aria-pressed="true"] .ex-plus { display: none }
+#explorer .ex-images {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(8px,1.7vw,21px);
+  gap: clamp(8px,1.7cqw,21px);
+}
+#explorer .ex-panel { margin: 0; padding: 0; min-width: 0 }
+#explorer .ex-panel figcaption {
+  min-height: 27px;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  text-align: left;
+  color: var(--ex-ink);
+}
+#explorer .ex-panel strong { font-weight: 650; white-space: nowrap }
+#explorer .ex-panel figcaption span { color: var(--ex-muted); font-size: 14px; font-weight: 500; letter-spacing: -.015em; white-space: nowrap }
+#explorer .ex-tide strong, #explorer .ex-tide figcaption span { color: var(--ex-blue); font-weight: 700 }
+#explorer canvas {
+  display: block;
+  background: #e8edf5;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 9px;
+  border: none;
+}
+#explorer .ex-images.is-zoomed canvas { touch-action: none; cursor: grab }
+#explorer .ex-images.is-zoomed canvas:active { cursor: grabbing }
+#explorer .ex-status {
+  position: absolute;
+  inset: 37px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: #eef2f8;
+  color: var(--ex-muted);
+  font-size: 14px;
+}
+#explorer .ex-status button { color: var(--ex-blue); text-decoration: underline }
+#explorer .ex-transport {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px,4vw,55px);
+  gap: clamp(22px,4cqw,55px);
+  padding-block: 22px 17px;
+}
+#explorer .ex-inputs { display: flex; gap: 5px; align-items: center }
+#explorer .ex-inputs span { margin-right: 8px; line-height: 1.35 }
+#explorer .ex-inputs canvas { width: 52px; width:clamp(38px,5.35cqw,62px); border-radius: 5px }
+#explorer .ex-playback { flex: 1; display: flex; align-items: center; gap: 19px }
+#explorer .ex-play {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  background: var(--ex-blue);
+}
+#explorer .ex-play:hover { background:#0f42c9; color:white }
+#explorer .ex-play.is-playing .ex-start, #explorer .ex-play:not(.is-playing) .ex-stop { display:none }
+#explorer .ex-timeline { flex: 1; min-width: 0; padding-inline: 9px }
+#explorer input[type="range"] {
+  --progress:100%;
+  display: block;
+  width: 100%;
+  height: 28px;
+  border-radius: 4px;
+  background: linear-gradient(to right,var(--ex-blue) 0 var(--progress),#d5deec var(--progress) 100%) center/ calc(100% - 14px) 3px no-repeat;
+  touch-action: pan-y;
+}
+#explorer input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ex-blue);
+  border: 2px solid white;
+  box-shadow:0 0 0 1px #1855ed,0 2px 5px #17429335;
+}
+#explorer input[type="range"]::-moz-range-thumb {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--ex-blue);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #1855ed;
+}
+#explorer .ex-steps { display: flex; justify-content: space-between; margin-inline: -10.5px }
+#explorer .ex-steps button { width: 36px; height: 28px; font-size: 13px; color:var(--ex-muted); font-weight: 550 }
+#explorer .ex-steps button[aria-pressed="true"], #explorer .ex-steps button:hover { color: var(--ex-blue); font-weight: 700 }
+#explorer .ex-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 38px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ex-line);
+  font-size: 13px;
+  gap: 7px 20px;
+  color: var(--ex-muted);
+}
+#explorer .ex-key { display: inline-flex; gap: 7px; align-items:center }
+#explorer .ex-key i { height: 8px; width: 90px; border-radius: 4px; background: linear-gradient(90deg,#0b1025,#3e1d60,#a72965,#f66e45,#ffffbe) }
+#explorer .ex-instructions { margin-left: auto }
+#explorer .ex-instructions:empty { display:none }
+@container (max-width: 735px) {
+  #explorer .ex-filters { grid-template-columns: minmax(130px,1fr) minmax(95px,.74fr) auto auto; gap: 13px; margin-bottom: 20px }
+  #explorer .ex-choice:first-child { grid-column: span 2 }
+  #explorer .ex-choice:nth-child(2) { grid-column: span 2 }
+  #explorer .ex-choice:nth-child(3) { grid-column: span 2 }
+  #explorer .ex-switch button, #explorer .ex-zoom { min-width: 57px }
+  #explorer .ex-panel figcaption { font-size:15px; margin-bottom: 7px }
+  #explorer .ex-panel figcaption span { font-size: 12px }
+}
+@container (max-width: 600px) {
+  #explorer .ex-panel figcaption { display:grid; gap: 3px; font-size: clamp(12px,3.3cqw,16px) }
+  #explorer .ex-panel figcaption span { font-size:clamp(11px,3cqw,13px) }
+  #explorer .ex-status { top: 48px }
+  #explorer .ex-transport { flex-direction: column-reverse; align-items: stretch; gap: 14px; padding-block:15px }
+  #explorer .ex-playback { gap: 14px }
+  #explorer .ex-inputs { justify-content: flex-start }
+  #explorer .ex-inputs canvas { width: clamp(38px,12cqw,54px) }
+  #explorer .ex-inputs span { font-size:12px }
+  #explorer .ex-note { font-size: 12px }
+  #explorer .ex-instructions { margin-left: 0 }
+}
+@container (max-width: 498px) {
+  #explorer .ex-filters { grid-template-columns: minmax(0,1fr) auto auto; gap: 13px 11px }
+  #explorer .ex-choice:first-child { grid-column: 1 / 3 }
+  #explorer .ex-choice:nth-child(2) { grid-column: 3 / 4; min-width: 94px }
+  #explorer .ex-choice:nth-child(3) { grid-column: 1 / 2 }
+  #explorer .ex-select select { font-size:14px; height:36px }
+  #explorer .ex-choice > span:first-child { font-size: 11px }
+  #explorer .ex-switch { justify-self:end }
+  #explorer .ex-switch button { font-size:13px; min-width: 48px }
+  #explorer .ex-zoom { width: 100%; min-width:0 }
+  #explorer .ex-panel canvas { border-radius:5px }
+  #explorer .ex-images { gap:6px }
+}
+@container (max-width: 350px) {
+  #explorer .ex-filters { grid-template-columns: minmax(0,1fr) 60px 92px; gap: 10px 7px }
+  #explorer .ex-choice:nth-child(3) { grid-column: 1 / 3; grid-row:2 }
+  #explorer .ex-zoom { grid-column:3; grid-row:2 }
+  #explorer .ex-switch { grid-column:1/-1; justify-self:stretch; grid-row:3 }
+  #explorer .ex-switch button { flex:1; min-height:28px }
+  #explorer .ex-panel figcaption { font-size: 11px }
+}
